@@ -2,6 +2,8 @@
 
 # Full HTML Showcase na AWS
 
+[![Validação do laboratório S3 e CloudFront](https://github.com/guimotta11/Full-HTML-Showcase/actions/workflows/showcase-lab.yml/badge.svg?event=pull_request)](https://github.com/guimotta11/Full-HTML-Showcase/actions/workflows/showcase-lab.yml)
+
 Adaptei dois exercícios de HTML, um ranking de filmes e um convite de aniversário, para um site estático com origem privada no S3. O CloudFront entrega o site por HTTPS. Uma CloudFront Function mapeia URLs curtas para os arquivos HTML. Usei o versionamento do S3 para testar uma atualização e restaurar a versão anterior da página inicial.
 
 [Guia de implantação e rollback](aws-lab/README.pt-BR.md) · [PR #1](https://github.com/guimotta11/Full-HTML-Showcase/pull/1)
