@@ -1,0 +1,56 @@
+{
+  "started_utc": "2026-12-30T02:06:48.387441+00:00",
+  "region": "us-east-2",
+  "files": 8,
+  "anonymous_s3_http": 403,
+  "s3_versioning": "Enabled",
+  "https_routes": {
+    "/": 200,
+    "/movies": 200,
+    "/birthday": 200,
+    "/about": 200,
+    "/contact": 200
+  },
+  "trailing_slash_aliases": 4,
+  "png_files_verified": 2,
+  "missing_page_http": 404,
+  "security_headers": [
+    "Content-Security-Policy",
+    "X-Content-Type-Options",
+    "X-Frame-Options",
+    "Referrer-Policy",
+    "Strict-Transport-Security"
+  ],
+  "movie_page_cache_samples": [
+    "Hit from cloudfront",
+    "Hit from cloudfront",
+    "Hit from cloudfront"
+  ],
+  "release": {
+    "updated_home_http": 200,
+    "restored_home_http": 200,
+    "restored_bytes_match": true,
+    "invalidations_completed": 2,
+    "paths": [
+      "/",
+      "/index.html"
+    ]
+  },
+  "additional_checks": {
+    "http_to_https": {
+      "path": "/movies",
+      "status": 301,
+      "redirect_target_verified": true
+    },
+    "browser": {
+      "navigation_and_return": [
+        "/movies",
+        "/birthday",
+        "/about",
+        "/contact"
+      ],
+      "loaded_png_previews": 2
+    },
+    "s3_home_versions_after_restore": 3
+  }
+}
