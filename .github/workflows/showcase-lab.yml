@@ -1,0 +1,37 @@
+name: S3 and CloudFront lab validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: CloudFormation lint and showcase tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js for the CloudFront function
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install test dependencies
+        run: python -m pip install boto3 cfn-lint==1.58.0
+
+      - name: Validate the S3 and CloudFront template
+        run: cfn-lint --regions us-east-2 --template aws-lab/template.yaml
+
+      - name: Test published files, routing and rollback
+        run: python -m unittest discover -s aws-lab -v
