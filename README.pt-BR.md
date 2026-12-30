@@ -8,4 +8,8 @@ Adaptei dois exercícios de HTML, um ranking de filmes e um convite de aniversá
 
 ## Resultados dos testes na AWS
 
-O template do CloudFormation passou na validação. A implantação e o teste de rollback na AWS estão em andamento.
+Em 30/12/2026 (UTC), implantei a stack em `us-east-2` e publiquei oito arquivos. O acesso anônimo ao S3 retornou **HTTP 403**. O CloudFront redirecionou HTTP para HTTPS com **301** e entregou as cinco páginas e as duas prévias em PNG com **HTTP 200**. Conferi as quatro rotas curtas com e sem barra final, os cinco cabeçalhos de segurança e a página personalizada de erro HTTP 404. As três consultas repetidas a `/movies` foram atendidas pelo cache.
+
+Publiquei uma alteração temporária na página inicial e confirmei a mudança após invalidar `/` e `/index.html`. Em seguida, copiei a versão anterior do S3, invalidei novamente os dois caminhos e confirmei que ambas as URLs retornaram os mesmos bytes da página original. No navegador, testei os quatro links, o retorno à página inicial e o carregamento das duas imagens.
+
+[Evidências](aws-lab/evidence/showcase.json)

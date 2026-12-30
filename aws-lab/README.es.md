@@ -36,9 +36,11 @@ python aws-lab/showcase.py test --stack-name full-html-showcase --region us-east
 
 ## Resultados de las pruebas en AWS
 
-La plantilla de CloudFormation pasó la validación. El despliegue y la prueba de reversión en AWS están en curso.
+El 30/12/2026 (UTC), desplegué la pila en `us-east-2` y publiqué ocho archivos. El acceso anónimo a S3 devolvió **HTTP 403**. CloudFront redirigió HTTP a HTTPS con **301** y sirvió las cinco páginas y las dos vistas previas en PNG con **HTTP 200**. Comprobé las cuatro rutas cortas con y sin barra final, las cinco cabeceras de seguridad y la página personalizada de error HTTP 404. Las tres solicitudes repetidas a `/movies` se atendieron desde la caché.
 
-[PR #1](https://github.com/guimotta11/Full-HTML-Showcase/pull/1)
+Publiqué un cambio temporal en la página de inicio y lo verifiqué tras invalidar `/` y `/index.html`. Después copié la versión anterior de S3, volví a invalidar ambas rutas y confirmé que las dos URL devolvieron los mismos bytes de la página original. En el navegador, probé los cuatro enlaces, el regreso a la página de inicio y la carga de las dos imágenes.
+
+[Evidencias](evidence/showcase.json) · [PR #1](https://github.com/guimotta11/Full-HTML-Showcase/pull/1)
 
 ## Eliminar recursos
 

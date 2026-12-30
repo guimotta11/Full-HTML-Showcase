@@ -8,4 +8,8 @@ I adapted two HTML exercises, a movie ranking and a birthday invitation, into a 
 
 ## AWS test results
 
-The CloudFormation template passed validation. The live deployment and rollback test are in progress.
+On December 30, 2026 (UTC), I deployed the stack in `us-east-2` and published eight files. An anonymous request to S3 returned **HTTP 403**. CloudFront redirected HTTP to HTTPS with **301** and served the five pages and two PNG previews with **HTTP 200**. I verified the four short routes with and without a trailing slash, the five security headers and the custom HTTP 404 page. All three repeat requests to `/movies` were cache hits.
+
+I published a temporary change to the home page and verified it after invalidating `/` and `/index.html`. I then copied the previous S3 version back, invalidated both paths again and confirmed that both URLs returned the original bytes. The browser test verified all four navigation links, the return to the home page and both preview images.
+
+[Evidence](aws-lab/evidence/showcase.json)
